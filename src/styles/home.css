@@ -1,0 +1,903 @@
+/* Home page sections (01–09). Scene motion lives in src/js/scenes.js. */
+
+/* ---------------- Placeholder tones for scenes that sit behind text ---------------- */
+
+.illo-ph--sky {
+  background: var(--blueprint);
+  border-color: rgb(255 255 255 / 0.35);
+  color: rgb(255 255 255 / 0.85);
+}
+
+.illo-ph--sky .illo-ph__file {
+  color: var(--paper);
+}
+
+.illo-ph--blueprint {
+  background: var(--blueprint);
+  border-color: rgb(255 255 255 / 0.35);
+  color: rgb(255 255 255 / 0.85);
+}
+
+.illo-ph--blueprint .illo-ph__file {
+  color: var(--paper);
+}
+
+/* ---------------- (01) Hero ---------------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 112px var(--gutter) 96px;
+  color: var(--paper);
+  background: var(--blueprint);
+}
+
+.hero__art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero__art > *,
+.hero__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__art .illo-ph {
+  aspect-ratio: auto !important;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: var(--s-5) var(--gutter);
+  text-align: left;
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: var(--s-5);
+  max-width: 920px;
+  text-align: center;
+}
+
+.hero__copy .display-xl {
+  max-width: 14ch;
+}
+
+.hero__body {
+  max-width: 600px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3) var(--s-6);
+  margin-top: var(--s-2);
+}
+
+.hero__see {
+  color: var(--paper);
+}
+
+/* The reader's yellow plane. Static spot beside the headline; JS takes over when motion is allowed. */
+.plane-layer {
+  position: absolute;
+  top: 18%;
+  left: 70%;
+  z-index: 3;
+  width: clamp(120px, 15vw, 240px);
+  pointer-events: none;
+}
+
+.plane-layer.is-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+}
+
+.plane-layer__fly,
+.plane-layer__bob {
+  will-change: transform;
+}
+
+.plane-layer .illo-ph {
+  padding: var(--s-2);
+}
+
+.plane-layer .illo-ph__desc {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .plane-layer {
+    top: 92px;
+    left: auto;
+    right: var(--gutter);
+    width: 104px;
+  }
+}
+
+/* ---------------- (02) The note ---------------- */
+
+.note {
+  position: relative;
+  padding: var(--s-9) var(--gutter);
+  background: var(--paper);
+}
+
+.note__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--s-5);
+  max-width: var(--page-max);
+  margin-inline: auto;
+}
+
+.note__lead {
+  text-align: center;
+  max-width: 34ch;
+}
+
+.note__sheet {
+  display: grid;
+  width: min(560px, 100%);
+  perspective: 1600px;
+}
+
+.note__sheet > * {
+  grid-area: 1 / 1;
+}
+
+.note__sheet-art > * {
+  height: 100%;
+}
+
+.note__sheet-art .illo-ph {
+  justify-content: flex-end;
+}
+
+.note__lines {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: var(--s-7);
+  padding: 14% 12%;
+}
+
+.note__item {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+}
+
+.note__hand {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.note__hand span {
+  display: inline;
+}
+
+.note__plane {
+  grid-area: 1 / 1;
+  place-self: center;
+  width: 42%;
+  z-index: 2;
+}
+
+.note__pick[aria-pressed="true"] {
+  background: var(--blueprint);
+}
+
+.note__both {
+  text-align: center;
+}
+
+.note__both-link {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--blueprint);
+  font-size: var(--small);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* Desktop scene: the stage fills one screen while it is pinned. */
+.note.is-scene {
+  padding-block: 0;
+}
+
+.note.is-scene .note__stage {
+  height: 100svh;
+  align-content: center;
+  padding-top: 72px;
+  gap: var(--s-4);
+}
+
+.note.is-scene .note__sheet {
+  width: min(calc((100svh - 250px) * 1400 / 1800), 540px);
+  min-width: 0;
+}
+
+.note.is-scene .note__hand {
+  font-size: clamp(1.5rem, 0.9rem + 1.6vh, 2.25rem);
+}
+
+.note.is-scene .note__lines {
+  padding: 13% 11%;
+  gap: var(--s-6);
+}
+
+/* ---------------- (03) The problem ---------------- */
+
+.problem__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--s-8);
+  align-items: start;
+}
+
+.problem__head {
+  position: sticky;
+  top: 120px;
+}
+
+.problem__head > div {
+  display: grid;
+  gap: var(--s-5);
+  transition: opacity var(--dur-ui) var(--ease);
+}
+
+.problem__head > div.is-fading {
+  opacity: 0;
+}
+
+.problem__rest {
+  display: grid;
+  gap: var(--s-7);
+  max-width: var(--measure);
+}
+
+.engines {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.engines li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: var(--s-4);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.engines__num {
+  padding-top: 0.35em;
+  color: var(--ink-soft);
+}
+
+.problem__closing {
+  font-style: italic;
+}
+
+@media (max-width: 899px) {
+  .problem__grid {
+    grid-template-columns: 1fr;
+    gap: var(--s-7);
+  }
+
+  .problem__head {
+    position: static;
+  }
+}
+
+/* ---------------- (04) The turn ---------------- */
+
+.turn .wrap {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.ledger {
+  width: 100%;
+  max-width: 960px;
+  margin-top: var(--s-5);
+  border-collapse: collapse;
+}
+
+.ledger th,
+.ledger td {
+  padding: var(--s-5) var(--s-4) var(--s-5) 0;
+  text-align: left;
+  vertical-align: baseline;
+  border-bottom: 1px solid #d6d6d6;
+}
+
+.ledger thead th {
+  padding-block: 0 var(--s-3);
+  color: var(--ink-soft);
+  font-weight: 400;
+  border-bottom-color: var(--ink);
+}
+
+.ledger tbody th {
+  width: 40%;
+  font-family: var(--font-display);
+  font-size: var(--display-m);
+  font-weight: 300;
+  line-height: var(--lh-display-m);
+}
+
+.ledger td {
+  font-size: var(--body-l);
+  line-height: var(--lh-body-l);
+}
+
+@media (max-width: 767px) {
+  .ledger thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .ledger,
+  .ledger tbody,
+  .ledger tr,
+  .ledger th,
+  .ledger td {
+    display: block;
+    width: 100%;
+  }
+
+  .ledger tr {
+    padding-block: var(--s-4);
+    border-bottom: 1px solid #d6d6d6;
+  }
+
+  .ledger tbody th,
+  .ledger td {
+    padding: 0;
+    border: 0;
+  }
+
+  .ledger td {
+    margin-top: var(--s-1);
+    color: var(--ink-soft);
+  }
+
+  .ledger td::before {
+    content: "→ " / "";
+  }
+}
+
+/* ---------------- (05) Rough idea → flight plan ---------------- */
+
+.method {
+  padding-top: var(--section-pad);
+  padding-bottom: var(--section-pad);
+  overflow-x: clip;
+}
+
+.method__intro {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.method__intro .label {
+  color: var(--ink-soft);
+}
+
+.method__stage {
+  position: relative;
+  margin-top: var(--s-7);
+}
+
+.method__flip {
+  display: none;
+}
+
+/* Static / mobile / reduced motion: the panorama is a horizontal scroll strip. */
+.panorama {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+
+.panorama__track {
+  position: relative;
+  height: clamp(360px, 60vh, 640px);
+  aspect-ratio: 5760 / 1800;
+}
+
+.panorama__img,
+.panorama__track > .illo-ph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.panorama__track > .illo-ph {
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.pins {
+  list-style: none;
+}
+
+.pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  scroll-snap-align: center;
+}
+
+.pin__btn {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.08);
+  transition: border-color var(--dur-ui) var(--ease);
+}
+
+.pin__btn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.pin__btn:hover,
+.pin__btn[aria-expanded="true"] {
+  border-color: var(--ink);
+}
+
+.pin__btn .label {
+  color: var(--blueprint);
+}
+
+.pin__name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.pin__card {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 16px);
+  z-index: 2;
+  width: 240px;
+  padding: var(--s-4);
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--small);
+  line-height: var(--lh-small);
+  transform: translateX(-50%);
+  white-space: normal;
+}
+
+.pin__card .label {
+  margin-bottom: var(--s-1);
+  color: var(--sky);
+}
+
+.pin[data-up] .pin__card {
+  top: auto;
+  bottom: calc(100% + 16px);
+}
+
+.pin:first-child .pin__card {
+  left: 0;
+  transform: none;
+}
+
+.pin:last-child .pin__card {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.takeoff {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-5);
+  margin-top: var(--s-7);
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+
+.takeoff__plane {
+  width: min(420px, 70vw);
+}
+
+.takeoff__line {
+  max-width: 22ch;
+  font-style: italic;
+}
+
+.method__after {
+  margin-top: var(--s-5);
+  text-align: center;
+}
+
+/* Desktop scene: one pinned screen; layers are stacked and driven by scroll. */
+.method.is-scene .method__stage {
+  height: calc(100svh - 72px);
+  margin-top: var(--s-6);
+  overflow: hidden;
+}
+
+.method.is-scene .method__flip {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  perspective: 1800px;
+}
+
+.method.is-scene .method__flip-card {
+  position: relative;
+  height: min(calc(100svh - 200px), 720px);
+  aspect-ratio: 1400 / 1800;
+  transform-style: preserve-3d;
+}
+
+.method.is-scene .method__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.method.is-scene .method__face > * {
+  height: 100%;
+}
+
+.method.is-scene .method__face--back {
+  transform: rotateY(180deg);
+}
+
+.method.is-scene .panorama {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  scroll-snap-type: none;
+}
+
+.method.is-scene .panorama__track {
+  height: 100%;
+}
+
+.method.is-scene .takeoff {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  margin: 0;
+  align-content: end;
+  padding-bottom: 6%;
+  pointer-events: none;
+}
+
+.method.is-scene .takeoff__plane {
+  position: absolute;
+  left: 8%;
+  bottom: 10%;
+  width: min(460px, 34vw);
+}
+
+.method.is-scene .takeoff__line {
+  padding: var(--s-4) var(--s-6);
+  border-radius: var(--radius-card);
+  background: rgb(255 255 255 / 0.92);
+}
+
+/* ---------------- (06) Ways to fly ---------------- */
+
+.offers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+
+.offer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-6);
+}
+
+.offer .facts {
+  margin-top: auto;
+  padding-top: var(--s-3);
+}
+
+.offer__action {
+  align-self: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.link-arrow--off {
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+.link-arrow--off:hover {
+  text-decoration: none;
+}
+
+.ways__kit {
+  margin-top: var(--s-6);
+}
+
+.kit-open {
+  display: inline;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--blueprint);
+  cursor: pointer;
+  font-size: var(--body);
+  text-align: left;
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .offers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------------- (07) The receipts ---------------- */
+
+.receipts__lead {
+  margin-top: var(--s-4);
+}
+
+.receipts__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+
+.receipt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-height: 220px;
+  padding: var(--s-5);
+}
+
+.receipt--video,
+.receipt--awards {
+  grid-column: span 2;
+}
+
+.receipt__video {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--mist);
+}
+
+.receipt__text {
+  font-size: 1.5rem;
+}
+
+.receipt__big {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--display-m);
+  line-height: var(--lh-display-m);
+  text-wrap: balance;
+}
+
+.receipt--number p:last-child,
+.receipt--countries p {
+  color: var(--ink-soft);
+}
+
+.receipt--number p:last-child {
+  margin-top: auto;
+}
+
+.receipt--awards p,
+.receipt--countries p {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.receipt__quote {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+.receipts__after {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-7);
+}
+
+.receipts__teams {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .receipts__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------------- (08) Field notes ---------------- */
+
+.notes__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-6);
+}
+
+.notes__lead {
+  margin-top: var(--s-4);
+}
+
+.posts {
+  display: flex;
+  gap: var(--s-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-bottom: var(--s-6);
+}
+
+.posts::-webkit-scrollbar {
+  display: none;
+}
+
+.posts > li {
+  flex: 0 0 min(360px, 85%);
+  scroll-snap-align: start;
+}
+
+.post--tbd {
+  background: var(--paper);
+}
+
+/* ---------------- (09) Closing ---------------- */
+
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--mist);
+}
+
+.closing__art {
+  position: relative;
+  min-height: 100%;
+}
+
+.closing__art > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.closing__art > .illo-ph {
+  aspect-ratio: auto !important;
+}
+
+.closing__panel {
+  padding: var(--section-pad) var(--gutter);
+}
+
+.closing__card {
+  display: grid;
+  gap: var(--s-5);
+  max-width: 560px;
+  padding: var(--s-7) var(--s-6);
+}
+
+.closing__note {
+  color: var(--ink-soft);
+}
+
+.closing__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+}
+
+.closing__links a {
+  display: inline-flex;
+  gap: 0.3em;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 899px) {
+  .closing {
+    grid-template-columns: 1fr;
+  }
+
+  .closing__art > * {
+    position: static;
+    height: auto;
+  }
+
+  .closing__art > .illo-ph {
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  .closing__panel {
+    padding: var(--s-7) var(--gutter) var(--s-9);
+  }
+
+  .closing__card {
+    padding: var(--s-6) var(--s-5);
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .offer,
+  .receipt {
+    padding: var(--s-5);
+  }
+
+  .notes__head {
+    display: block;
+  }
+}

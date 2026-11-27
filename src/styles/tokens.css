@@ -1,0 +1,68 @@
+/* Design tokens — source: BUILD-BRIEF.md v4 §1. Change values here only. */
+
+:root {
+  /* Colour */
+  --ink: #191919;
+  --ink-soft: #4d4d4d; /* secondary text; 7.6:1 on paper, 7.0:1 on mist */
+  --paper: #ffffff;
+  --mist: #f6f6f6;
+  --sky: #bfe0f4;
+  --blueprint: #2640be;
+  --butter: #f5c94e;
+  --line: #e5e5e5;
+  --tbd-ink: #c0341e; /* brief: #D93B23 (3.99:1); darkened to pass AA 4.9:1, Ting OK 2026-11-28 */
+  --tbd-bg: #fdecea;
+
+  /* Fonts */
+  --font-display: "Newsreader", "Noto Serif TC", Georgia, serif;
+  --font-body: "Geist", "Noto Sans TC", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", "LXGW WenKai TC", cursive;
+
+  /* Type scale: clamp(mobile @390px, fluid, desktop @1440px) */
+  --display-xl: clamp(2.75rem, 1.729rem + 4.190vw, 5.5rem); /* 44 → 88 */
+  --display-l: clamp(2.25rem, 1.693rem + 2.286vw, 3.75rem); /* 36 → 60 */
+  --display-m: clamp(1.625rem, 1.486rem + 0.571vw, 2rem); /* 26 → 32 */
+  --body-l: clamp(1.125rem, 1.079rem + 0.190vw, 1.25rem); /* 18 → 20 */
+  --body: clamp(1rem, 0.977rem + 0.095vw, 1.0625rem); /* 16 → 17 */
+  --small: 0.875rem; /* 14 */
+  --label: clamp(0.6875rem, 0.664rem + 0.095vw, 0.75rem); /* 11 → 12 */
+
+  --lh-display-xl: 1.02;
+  --lh-display-l: 1.06;
+  --lh-display-m: 1.12;
+  --lh-body-l: 1.55;
+  --lh-body: 1.6;
+  --lh-small: 1.5;
+  --lh-label: 1.4;
+
+  --track-display-xl: -0.015em;
+  --track-display-l: -0.01em;
+  --track-label: 0.14em;
+
+  /* Spacing scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  --section-pad: clamp(72px, 50px + 5.5vw, 128px);
+  --gutter: clamp(20px, 4vw, 48px);
+  --measure: 640px;
+  --page-max: 1280px;
+
+  /* Shape */
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --btn-min-h: 48px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-ui: 300ms;
+}

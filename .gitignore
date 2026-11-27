@@ -1,6 +1,22 @@
+# Dependencies and build output
 node_modules
-.next
-out
-next-env.d.ts
-*.tsbuildinfo
-screenshots
+dist
+.vercel
+.DS_Store
+
+# Secrets
+.env
+.env.*
+
+# Private working files: kept locally, never pushed
+brief/
+archive/
+qa/
+CONTENT.md
+BUILD-BRIEF.md
+NOTES.md
+REPORT.md
+PROGRESS.md
+TASK.md
+PRODUCT.md
+.impeccable/

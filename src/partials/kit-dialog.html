@@ -1,0 +1,19 @@
+<dialog class="dialog" id="kit-dialog" aria-labelledby="kit-title">
+  <form method="dialog" class="dialog__close-row">
+    <button class="dialog__close" type="submit" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /></svg>
+    </button>
+  </form>
+  <h2 class="display-m" id="kit-title">Get the free starter kit</h2>
+  <p class="label dialog__contents">Ikigai canvas · Life ledger · Runway calculator</p>
+  <p class="small">Honest note: I'm still polishing parts of it. You'll get each piece by email as it's ready.</p>
+  <!-- TODO(ting): connect email tool (Buttondown, Kit or Tally), tag "kit". -->
+  <form class="form form--inline" data-form="kit" data-tags="kit" novalidate>
+    <div class="field">
+      <label for="kit-email">Email</label>
+      <input id="kit-email" name="email" type="email" autocomplete="email" required />
+    </div>
+    <button class="btn form__submit" type="submit">Get the free starter kit</button>
+    <p class="form__done" role="status" hidden>On its way. Each piece arrives as it's ready.</p>
+  </form>
+</dialog>

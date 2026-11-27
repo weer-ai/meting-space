@@ -1,0 +1,48 @@
+<!-- TODO(ting): connect email tool (Buttondown, Kit or Tally). Until then the form validates and shows the success message but sends nothing. -->
+<form class="form" data-form="waitlist" data-tags="waitlist" novalidate>
+  <input type="hidden" name="note" value="none" />
+  <input type="hidden" name="utm_source" value="" />
+  <input type="hidden" name="lang" value="en" />
+
+  <div class="field">
+    <label for="wl-email">Email</label>
+    <input id="wl-email" name="email" type="email" autocomplete="email" required />
+  </div>
+  <div class="field">
+    <label for="wl-name">First name</label>
+    <input id="wl-name" name="first_name" type="text" autocomplete="given-name" required />
+  </div>
+
+  <fieldset class="field field--choices" data-who>
+    <legend>Which sounds more like you?</legend>
+    <label class="choice"><input type="radio" name="who" value="A" required /> <span>I have a job, but I'm uneasy</span></label>
+    <label class="choice"><input type="radio" name="who" value="B" /> <span>I'm already out on my own, or want to be</span></label>
+    <label class="choice"><input type="radio" name="who" value="neither" /> <span>Neither, tell me below</span></label>
+  </fieldset>
+
+  <fieldset class="field field--choices">
+    <legend>Where are you stuck right now?</legend>
+    <label class="choice"><input type="radio" name="stuck" value="career" required /> <span>Career direction</span></label>
+    <label class="choice"><input type="radio" name="stuck" value="money" /> <span>Money and runway</span></label>
+    <label class="choice"><input type="radio" name="stuck" value="starting" /> <span>Starting something</span></label>
+    <label class="choice"><input type="radio" name="stuck" value="moving" /> <span>Moving countries</span></label>
+    <label class="choice"><input type="radio" name="stuck" value="other" /> <span>Other</span></label>
+  </fieldset>
+
+  <fieldset class="field field--choices">
+    <legend>If Cohort 01 costs <span class="tbd">[test price TBD]</span>, would you consider joining?</legend>
+    <label class="choice"><input type="radio" name="price" value="yes" required /> <span>Yes</span></label>
+    <label class="choice"><input type="radio" name="price" value="maybe" /> <span>Maybe, depends on dates</span></label>
+    <label class="choice"><input type="radio" name="price" value="no" /> <span>Not at that price</span></label>
+  </fieldset>
+
+  <div class="field">
+    <label for="wl-else">Anything else?</label>
+    <textarea id="wl-else" name="anything_else" rows="3"></textarea>
+  </div>
+
+  <label class="choice choice--check"><input type="checkbox" name="field_notes" value="log" checked /> <span>Send me the field notes too</span></label>
+
+  <button class="btn form__submit" type="submit">Join the waitlist</button>
+  <p class="form__done" role="status" hidden>You're on the list. I read every answer, and I'll write before the doors open.</p>
+</form>
