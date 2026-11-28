@@ -117,11 +117,5 @@
     "width": 2400,
     "height": 1500,
     "desc": "Hand-drawn route map linking TW, DE, NL, US and SG"
-  },
-  "og-image": {
-    "file": "og-image.png",
-    "width": 1200,
-    "height": 630,
-    "desc": "Social share image"
   }
 }

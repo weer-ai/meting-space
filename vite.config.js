@@ -79,6 +79,40 @@ function renderIllo(attrs, illos) {
   return one(name, `${cls} only-desktop`) + one(attrs.mobile, `${cls} only-mobile`);
 }
 
+// TODO(ting): the public domain. Social cards need absolute URLs; meting.space still points at Framer until launch.
+const SITE_URL = (process.env.SITE_URL || "https://meting.space").replace(/\/$/, "");
+const OG_IMAGE = "og-image.png"; // public/og-image.png, 1200 × 630
+const OG_ALT = "Don't fly a paper plane into the AI era."; // the headline printed on the image (CONTENT.md hero)
+
+function socialMeta(html, pagePath) {
+  const pick = (re) => (html.match(re) || [])[1] || "";
+  const title = pick(/<meta property="og:title" content="([^"]*)"/) || pick(/<title>([^<]*)<\/title>/);
+  const desc = pick(/<meta name="description" content="([^"]*)"/);
+  const route = "/" + pagePath.replace(/^\//, "").replace(/index\.html$/, "").replace(/\/$/, "");
+  const url = SITE_URL + (route === "/" ? "/" : route);
+  const tags = [
+    ["property", "og:type", "website"],
+    ["property", "og:site_name", "me/ting space"],
+    ["property", "og:url", url],
+    ["property", "og:description", desc],
+    ["name", "twitter:card", "summary_large_image"],
+    ["name", "twitter:title", title],
+    ["name", "twitter:description", desc],
+  ];
+  if (fs.existsSync(path.join(root, "public", OG_IMAGE))) {
+    const img = `${SITE_URL}/${OG_IMAGE}`;
+    tags.push(
+      ["property", "og:image", img],
+      ["property", "og:image:width", "1200"],
+      ["property", "og:image:height", "630"],
+      ["property", "og:image:alt", OG_ALT],
+      ["name", "twitter:image", img],
+      ["name", "twitter:image:alt", OG_ALT],
+    );
+  }
+  return tags.map(([k, n, v]) => `<meta ${k}="${n}" content="${escape(v)}" />`).join("\n    ");
+}
+
 /** Serve /cohort, /zh/cohort … from their folder index, like Vercel's cleanUrls. */
 function cleanUrls(req, _res, next) {
   const [pathname, query = ""] = req.url.split("?");
@@ -149,13 +183,8 @@ function sitePlugin() {
             : "",
         );
 
-        const og = illos["og-image"];
-        html = html.replace(
-          "<!-- @og-image -->",
-          hasArt(og)
-            ? `<meta property="og:image" content="/illustrations/${mainFile(og)}" />`
-            : "<!-- TODO(ting): og-image.png not delivered yet -->",
-        );
+        // Social cards: og + twitter meta built from each page's own title and description.
+        html = html.replace("<!-- @og-image -->", () => socialMeta(html, ctx.path));
 
         // Mark the current page in the nav.
         const route = "/" + ctx.path.replace(/^\//, "").replace(/index\.html$/, "").replace(/\/$/, "");
