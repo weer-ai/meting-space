@@ -27,11 +27,12 @@
 .hero {
   position: relative;
   display: grid;
-  place-items: center;
+  place-items: start center;
   min-height: 100svh;
-  padding: 112px var(--gutter) 96px;
+  padding: clamp(120px, 15svh, 168px) var(--gutter) 96px;
+  overflow-x: clip; /* the soft shade behind the copy is wider than the screen on phones */
   color: var(--paper);
-  background: var(--blueprint);
+  background: var(--hero-sky);
 }
 
 .hero__art {
@@ -46,6 +47,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 62%;
+}
+
+@media (max-width: 767px) {
+  .hero__art > *,
+  .hero__art img {
+    object-position: 50% 70%; /* focal point: the hands and the skyline */
+  }
 }
 
 .hero__art .illo-ph {
@@ -66,12 +75,50 @@
   text-align: center;
 }
 
+/* A very soft pool of shade behind the copy, only as much as AA contrast needs; the painting stays visible. */
+.hero__copy::before {
+  content: "";
+  position: absolute;
+  inset: -30% -22%;
+  z-index: -1;
+  /* closest-side: the ellipse fades to zero before the box edges, so no edge ever shows. */
+  background: radial-gradient(
+    closest-side,
+    rgb(30 14 44 / 0.62) 0%,
+    rgb(30 14 44 / 0.56) 48%,
+    rgb(30 14 44 / 0.3) 74%,
+    rgb(30 14 44 / 0) 100%
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  /* The copy fills most of a phone screen, so the shade reaches higher and wider to cover the eyebrow. */
+  .hero__copy::before {
+    inset: -30% -24% -26%;
+    background: radial-gradient(
+      closest-side,
+      rgb(30 14 44 / 0.68) 0%,
+      rgb(30 14 44 / 0.62) 56%,
+      rgb(30 14 44 / 0.34) 80%,
+      rgb(30 14 44 / 0) 100%
+    );
+  }
+}
+
 .hero__copy .display-xl {
-  max-width: 14ch;
+  max-width: 11em;
 }
 
 .hero__body {
-  max-width: 600px;
+  max-width: 640px;
+}
+
+/* Small text over bright cloud edges: a faint local shade keeps AA without darkening more of the painting. */
+.hero__eyebrow,
+.hero__body,
+.hero__see {
+  text-shadow: 0 0 14px rgb(30 14 44 / 0.7), 0 1px 2px rgb(30 14 44 / 0.5);
 }
 
 .hero__actions {

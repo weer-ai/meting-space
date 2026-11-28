@@ -1,16 +1,24 @@
 {
-  "_readme": "One entry per illustration. Drop the real file into public/illustrations/ with this exact name and it replaces the placeholder on the next reload/build. Optional 1x file for srcset: same name with '-1x' before the extension (e.g. cta-wing-1x.webp). Pin x/y are percent of the image width/height.",
+  "_readme": "One entry per illustration. Drop the real file into public/illustrations/ with this exact name and it replaces the placeholder on the next reload/build. Width variants: list them in \"widths\" and name the files name-960.webp, name-1344.webp …; the largest is src, the rest go into srcset. Without \"widths\", an optional '-1x' file gives a 1x/2x srcset (e.g. cta-wing-1x.webp). Source PNGs stay outside public/ (art-src/). Pin x/y are percent of the image width/height.",
   "hero-paper-planes": {
     "file": "hero-paper-planes.webp",
-    "width": 2880,
-    "height": 1620,
-    "desc": "Worm's-eye sky, hands releasing paper planes, airliners with contrails"
+    "width": 1344,
+    "height": 756,
+    "desc": "Test version (not layered yet): sunset sky, city skyline, hands releasing paper planes",
+    "widths": [
+      960,
+      1344
+    ]
   },
   "hero-paper-planes-mobile": {
     "file": "hero-paper-planes-mobile.webp",
-    "width": 1170,
-    "height": 2080,
-    "desc": "Same hero scene, tall portrait for mobile"
+    "width": 832,
+    "height": 1248,
+    "desc": "Test version, tall portrait for mobile",
+    "widths": [
+      560,
+      832
+    ]
   },
   "paper-plane-yellow": {
     "file": "paper-plane-yellow.png",
@@ -36,12 +44,30 @@
     "height": 1800,
     "desc": "Wide airport panorama with six stations",
     "pins": [
-      { "x": 10, "y": 62 },
-      { "x": 26, "y": 22 },
-      { "x": 43, "y": 78 },
-      { "x": 60, "y": 58 },
-      { "x": 76, "y": 45 },
-      { "x": 92, "y": 30 }
+      {
+        "x": 10,
+        "y": 62
+      },
+      {
+        "x": 26,
+        "y": 22
+      },
+      {
+        "x": 43,
+        "y": 78
+      },
+      {
+        "x": 60,
+        "y": 58
+      },
+      {
+        "x": 76,
+        "y": 45
+      },
+      {
+        "x": 92,
+        "y": 30
+      }
     ]
   },
   "plane-takeoff": {

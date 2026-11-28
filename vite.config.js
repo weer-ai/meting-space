@@ -18,10 +18,21 @@ function parseAttrs(str) {
   return attrs;
 }
 
-/** 1x/2x srcset when a "-1x" file sits next to the full-size one. */
-function srcset(file) {
-  const oneX = file.replace(/(\.\w+)$/, "-1x$1");
-  return exists(oneX) ? `/illustrations/${oneX} 1x, /illustrations/${file} 2x` : null;
+/** Width variants listed in illustrations.json ("widths": [960, 1344]) live next to each other as name-960.webp … */
+const variants = (item) =>
+  item.widths ? item.widths.map((w) => ({ w, file: item.file.replace(/(\.\w+)$/, `-${w}$1`) })) : null;
+
+/** The art counts as delivered when the file (or every width variant) exists. */
+const hasArt = (item) => (variants(item) ? variants(item).every((v) => exists(v.file)) : exists(item.file));
+
+/** Largest file for src; srcset from width variants, else 1x/2x when a "-1x" file sits next to the full-size one. */
+const mainFile = (item) => (variants(item) ? variants(item).at(-1).file : item.file);
+
+function srcset(item) {
+  const v = variants(item);
+  if (v) return v.map((x) => `/illustrations/${x.file} ${x.w}w`).join(", ");
+  const oneX = item.file.replace(/(\.\w+)$/, "-1x$1");
+  return exists(oneX) ? `/illustrations/${oneX} 1x, /illustrations/${item.file} 2x` : null;
 }
 
 function placeholder(name, item, cls) {
@@ -33,9 +44,10 @@ function placeholder(name, item, cls) {
 }
 
 function image(name, item, cls, eager) {
-  const set = srcset(item.file);
+  const set = srcset(item);
+  const sizes = variants(item) ? ` sizes="${item.sizes || "100vw"}"` : "";
   return (
-    `<img class="illo ${cls}" src="/illustrations/${item.file}"${set ? ` srcset="${set}"` : ""}` +
+    `<img class="illo ${cls}" src="/illustrations/${mainFile(item)}"${set ? ` srcset="${set}"${sizes}` : ""}` +
     ` width="${item.width}" height="${item.height}" alt="" decoding="async"` +
     (eager ? ` fetchpriority="high"` : ` loading="lazy"`) +
     ` data-illo="${name}" />`
@@ -48,15 +60,16 @@ function renderIllo(attrs, illos) {
   if (!item) return `<!-- TODO(ting): unknown illustration "${name}" -->`;
   const cls = attrs.class || "";
   const eager = Boolean(attrs.eager);
-  const one = (n, c) => (exists(illos[n].file) ? image(n, illos[n], c, eager) : placeholder(n, illos[n], c));
+  const one = (n, c) => (hasArt(illos[n]) ? image(n, illos[n], c, eager) : placeholder(n, illos[n], c));
 
   if (!attrs.mobile) return one(name, cls);
 
   const mobile = illos[attrs.mobile];
-  if (exists(item.file) && exists(mobile.file)) {
-    const mset = srcset(mobile.file) || `/illustrations/${mobile.file}`;
+  if (hasArt(item) && hasArt(mobile)) {
+    const mset = srcset(mobile) || `/illustrations/${mobile.file}`;
+    const msizes = variants(mobile) ? ` sizes="${mobile.sizes || "100vw"}"` : "";
     return (
-      `<picture class="${cls}"><source media="(max-width: 767px)" srcset="${mset}" width="${mobile.width}" height="${mobile.height}" />` +
+      `<picture class="${cls}"><source media="(max-width: 767px)" srcset="${mset}"${msizes} width="${mobile.width}" height="${mobile.height}" />` +
       image(name, item, "", eager) +
       `</picture>`
     );
@@ -112,20 +125,28 @@ function sitePlugin() {
           return p ? `${m} style="--x: ${p.x}%; --y: ${p.y}%"${p.y > 50 ? " data-up" : ""}` : m;
         });
 
-        // Hero preload, only once the real art exists.
+        // Layers that only make sense once their art exists (data-needs="name") stay hidden until then.
+        html = html.replace(/data-needs="([\w-]+)"/g, (m, n) => (illos[n] && hasArt(illos[n]) ? m : `${m} hidden`));
+
+        // Hero preload, only once the real art exists; one per breakpoint so each device fetches one image.
         const hero = illos["hero-paper-planes"];
+        const heroM = illos["hero-paper-planes-mobile"];
+        const preload = (item, media) =>
+          `<link rel="preload" as="image" href="/illustrations/${mainFile(item)}"` +
+          (variants(item) ? ` imagesrcset="${srcset(item)}" imagesizes="${item.sizes || "100vw"}"` : "") +
+          ` media="${media}" fetchpriority="high" />`;
         html = html.replace(
           "<!-- @preload-hero -->",
-          exists(hero.file)
-            ? `<link rel="preload" as="image" href="/illustrations/${hero.file}" fetchpriority="high" />`
+          hasArt(hero) && hasArt(heroM)
+            ? preload(hero, "(min-width: 768px)") + "\n    " + preload(heroM, "(max-width: 767px)")
             : "",
         );
 
         const og = illos["og-image"];
         html = html.replace(
           "<!-- @og-image -->",
-          exists(og.file)
-            ? `<meta property="og:image" content="/illustrations/${og.file}" />`
+          hasArt(og)
+            ? `<meta property="og:image" content="/illustrations/${mainFile(og)}" />`
             : "<!-- TODO(ting): og-image.png not delivered yet -->",
         );
 

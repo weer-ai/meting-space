@@ -28,6 +28,8 @@ const track = $(".panorama__track");
 const pins = $$(".pin");
 const takeoffPlane = $(".takeoff__plane");
 const takeoffLine = $(".takeoff__line");
+// The yellow plane layer is hidden until paper-plane-yellow.png exists (BUILD-BRIEF 9.1): no idle plane, no fly-through.
+const hasPlane = layer && !layer.hidden;
 
 /* Hero: the yellow plane glides in from the left and bobs beside the headline. */
 function planeEntrance(fromX) {
@@ -43,7 +45,7 @@ function desktop() {
   note.classList.add("is-scene");
   method.classList.add("is-scene");
   panorama.removeAttribute("tabindex"); // not a scroll box while the scene drives it
-  layer.classList.add("is-fixed");
+  if (hasPlane) layer.classList.add("is-fixed");
 
   /* ---------- 01 → 02: one plane layer crosses both sections ---------- */
   const vw = () => innerWidth;
@@ -59,8 +61,10 @@ function desktop() {
     return { x: s.left, y: s.top - n.top, w: s.width, h: s.height };
   };
 
-  gsap.set(layer, { x: start().x, y: start().y, transformPerspective: 1200 });
-  planeEntrance(-start().x - layer.offsetWidth - 40);
+  if (hasPlane) {
+    gsap.set(layer, { x: start().x, y: start().y, transformPerspective: 1200 });
+    planeEntrance(-start().x - layer.offsetWidth - 40);
+  }
 
   const notePin = ScrollTrigger.create({ trigger: note, pin: true, start: "top top", end: "+=150%" });
 
@@ -79,19 +83,24 @@ function desktop() {
     },
   });
   const t1 = heroUnits();
-  tl.fromTo(layer, { x: () => start().x, y: () => start().y, rotation: 0 }, { x: () => vw() * 0.66, y: () => vh() * 0.62, rotation: 16, duration: t1, ease: "sine.in" }, 0)
-    // drift down and rotate inside 02
-    .to(layer, {
-      x: () => sheetBox().x + sheetBox().w / 2 - layer.offsetWidth / 2,
-      y: () => sheetBox().y + sheetBox().h / 2 - layer.offsetHeight / 2,
-      rotation: -4,
-      duration: 0.75,
-      ease: "sine.inOut",
-    })
-    // scale up and flip into the note sheet
-    .to(layer, { scale: () => (sheetBox().w / layer.offsetWidth) * 0.9, rotationY: 90, duration: 0.2, ease: "power1.in" })
-    .set(layer, { autoAlpha: 0 })
-    .to(sheet, { rotationY: 0, opacity: 1, duration: 0.15, ease: "power1.out" })
+  if (hasPlane) {
+    tl.fromTo(layer, { x: () => start().x, y: () => start().y, rotation: 0 }, { x: () => vw() * 0.66, y: () => vh() * 0.62, rotation: 16, duration: t1, ease: "sine.in" }, 0)
+      // drift down and rotate inside 02
+      .to(layer, {
+        x: () => sheetBox().x + sheetBox().w / 2 - layer.offsetWidth / 2,
+        y: () => sheetBox().y + sheetBox().h / 2 - layer.offsetHeight / 2,
+        rotation: -4,
+        duration: 0.75,
+        ease: "sine.inOut",
+      })
+      // scale up and flip into the note sheet
+      .to(layer, { scale: () => (sheetBox().w / layer.offsetWidth) * 0.9, rotationY: 90, duration: 0.2, ease: "power1.in" })
+      .set(layer, { autoAlpha: 0 });
+  } else {
+    // Without the plane, the scroll through the hero is idle; the sheet flips in once 02 is pinned.
+    tl.to({}, { duration: t1 + 0.6 });
+  }
+  tl.to(sheet, { rotationY: 0, opacity: 1, duration: 0.15, ease: "power1.out" })
     .to(hands[0], { clipPath: shown, duration: 0.17 })
     .to(hands[1], { clipPath: shown, duration: 0.18 })
     .to(picks, { opacity: 1, y: 0, duration: 0.15, stagger: 0.02 });
@@ -176,8 +185,8 @@ function desktop() {
 
 function mobile() {
   /* ---------- 01: plane enters from the left, then flies off down-right as the hero leaves ---------- */
-  planeEntrance(-innerWidth);
-  gsap.to(layer, {
+  if (hasPlane) planeEntrance(-innerWidth);
+  if (hasPlane) gsap.to(layer, {
     x: () => innerWidth * 0.4,
     y: () => innerHeight * 0.5,
     rotation: 18,
@@ -187,9 +196,9 @@ function mobile() {
   });
 
   /* ---------- 02: same sequence, not pinned, plays once in view ---------- */
-  const plane = $(".plane-layer__img").cloneNode(true);
+  const plane = hasPlane ? $(".plane-layer__img").cloneNode(true) : document.createElement("span");
   plane.classList.add("note__plane");
-  sheet.append(plane);
+  if (hasPlane) sheet.append(plane);
 
   gsap.set(sheet, { perspective: 1200 });
   gsap.set($$(".note__sheet-art, .note__lines", sheet), { rotationY: -90, opacity: 0 });
@@ -198,10 +207,12 @@ function mobile() {
   gsap.set(plane, { x: "-30%", y: "-60%", rotation: 22, autoAlpha: 1 });
 
   const tl = gsap.timeline({ paused: true });
-  tl.to(plane, { x: "0%", y: "0%", rotation: -4, duration: 1.1, ease: "sine.inOut" })
-    .to(plane, { scale: 2.2, rotationY: 90, duration: 0.35, ease: "power1.in" })
-    .set(plane, { autoAlpha: 0 })
-    .to($$(".note__sheet-art, .note__lines", sheet), { rotationY: 0, opacity: 1, duration: 0.35, ease: "power1.out" })
+  if (hasPlane) {
+    tl.to(plane, { x: "0%", y: "0%", rotation: -4, duration: 1.1, ease: "sine.inOut" })
+      .to(plane, { scale: 2.2, rotationY: 90, duration: 0.35, ease: "power1.in" })
+      .set(plane, { autoAlpha: 0 });
+  }
+  tl.to($$(".note__sheet-art, .note__lines", sheet), { rotationY: 0, opacity: 1, duration: 0.35, ease: "power1.out" })
     .to(hands[0], { clipPath: shown, duration: 0.7, ease: "none" })
     .to(hands[1], { clipPath: shown, duration: 0.8, ease: "none" })
     .to(picks, { opacity: 1, y: 0, duration: 0.3, stagger: 0.08 });
