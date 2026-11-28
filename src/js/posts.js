@@ -13,7 +13,8 @@ const MODULES = {
 
 const WORDS_PER_MINUTE = 220;
 
-const files = import.meta.glob(["/content/log/*.md", "!/content/log/README.md"], {
+// README.md and anything starting with "_" (like _template.md) are not posts.
+const files = import.meta.glob(["/content/log/*.md", "!/content/log/README.md", "!/content/log/_*.md"], {
   query: "?raw",
   import: "default",
   eager: true,
