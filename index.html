@@ -491,35 +491,25 @@
         </div>
       </section>
 
-      <!-- (08) FIELD NOTES -->
+      <!-- (08) FIELD NOTES · three article cards (BUILD-BRIEF 9.3) -->
       <section class="section notes" id="field-notes" aria-labelledby="notes-title">
-        <div class="wrap notes__head">
-          <div>
-            <h2 class="display-l" id="notes-title">Field notes from the build.</h2>
-            <p class="body-l notes__lead">
-              What I'm testing right now: what works, what doesn't, with numbers. Some of it is still messy. That's
-              the point.
-            </p>
+        <div class="wrap">
+          <div class="notes__head">
+            <h2 class="display-l" id="notes-title" data-typing>Field notes from <em>the build.</em></h2>
+            <a class="link-arrow notes__all" href="/log">Read all field notes <span aria-hidden="true">→</span></a>
           </div>
-          <div class="row-arrows only-desktop" data-row-arrows="notes-row">
-            <button class="row-arrow" type="button" data-dir="-1" aria-label="Previous">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>
-            </button>
-            <button class="row-arrow" type="button" data-dir="1" aria-label="Next">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>
-            </button>
-          </div>
+          <p class="body-l notes__lead">
+            What I'm testing right now: what works, what doesn't, with numbers. Some of it is still messy. That's the
+            point.
+          </p>
         </div>
         <div class="wrap row-wrap">
-          <ul class="row posts" id="notes-row" role="list" data-posts="home">
-            <!-- Filled from content/log/*.md by src/js/posts.js; these TBD cards show while there are no posts. -->
-            <li class="card post post--tbd"><p class="label"><span class="tbd">[TBD module]</span> · <span class="tbd">[TBD date]</span></p><h3 class="display-m"><span class="tbd">[TBD first field note]</span></h3><p class="small"><span class="tbd">[TBD summary]</span></p></li>
-            <li class="card post post--tbd"><p class="label"><span class="tbd">[TBD module]</span> · <span class="tbd">[TBD date]</span></p><h3 class="display-m"><span class="tbd">[TBD field note]</span></h3><p class="small"><span class="tbd">[TBD summary]</span></p></li>
-            <li class="card post post--tbd"><p class="label">Instagram</p><h3 class="display-m"><span class="tbd">[TBD Instagram handle]</span></h3><!-- TODO(ting): Instagram handle and latest posts --></li>
-          </ul>
+          <!-- Filled from content/log/*.md by src/js/posts.js (the 3 latest; TBD cards until three posts exist). -->
+          <ul class="row post-grid" role="list" data-posts="home"></ul>
         </div>
         <div class="wrap">
-          <a class="link-arrow" href="/log">All field notes <span aria-hidden="true">→</span></a>
+          <!-- TODO(ting): Instagram handle; this line becomes a link to it. -->
+          <p class="small notes__insta">Also on Instagram <span aria-hidden="true">→</span> <span class="tbd">[TBD Instagram handle]</span></p>
         </div>
       </section>
 

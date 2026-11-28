@@ -1167,30 +1167,34 @@
   gap: var(--s-6);
 }
 
+.notes__all {
+  flex: none;
+  padding-bottom: 0.35em; /* sits on the heading's baseline rather than its descender */
+}
+
 .notes__lead {
   margin-top: var(--s-4);
+  max-width: var(--measure);
 }
 
-.posts {
-  display: flex;
-  gap: var(--s-4);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  margin-bottom: var(--s-6);
+.notes__insta {
+  margin-top: var(--s-7);
+  color: var(--ink-soft);
 }
 
-.posts::-webkit-scrollbar {
-  display: none;
+/* Typing effect (src/js/typing.js): characters keep their space while hidden. */
+.tw-word {
+  display: inline-block;
+  white-space: nowrap;
 }
 
-.posts > li {
-  flex: 0 0 min(360px, 85%);
-  scroll-snap-align: start;
+.is-typing .tw-char {
+  opacity: 0;
 }
 
-.post--tbd {
-  background: var(--paper);
+.is-typing.is-typed .tw-char {
+  opacity: 1;
+  transition: opacity 90ms linear var(--d);
 }
 
 /* ---------------- (09) Closing ---------------- */
@@ -1277,5 +1281,10 @@
 
   .notes__head {
     display: block;
+  }
+
+  .notes__all {
+    margin-top: var(--s-4);
+    padding-bottom: 0;
   }
 }

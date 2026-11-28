@@ -281,10 +281,7 @@
 }
 
 .log-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-4);
-  list-style: none;
+  row-gap: var(--s-8);
 }
 
 .log-empty {
