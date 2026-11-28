@@ -2,6 +2,7 @@
 // Desktop: scrubbed + pinned. Mobile: no pinning, short scenes play once. Reduced motion: static + plain fade.
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { startIdlePlanes } from "./hero-idle.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,10 +12,8 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 const hero = $(".hero");
-const h1 = $(".hero h1");
 const layer = $(".plane-layer");
-const fly = $(".plane-layer__fly");
-const bob = $(".plane-layer__bob");
+const hand = $(".hero-hand");
 const note = $(".note");
 const sheet = $(".note__sheet");
 const hands = $$(".note__hand");
@@ -28,14 +27,13 @@ const track = $(".panorama__track");
 const pins = $$(".pin");
 const takeoffPlane = $(".takeoff__plane");
 const takeoffLine = $(".takeoff__line");
-// The yellow plane layer is hidden until paper-plane-yellow.png exists (BUILD-BRIEF 9.1): no idle plane, no fly-through.
+// Layers stay [hidden] until their art exists (vite.config.js, data-needs). Without them nothing here runs.
 const hasPlane = layer && !layer.hidden;
+const hasHand = hand && !hand.hidden;
 
-/* Hero: the yellow plane glides in from the left and bobs beside the headline. */
-function planeEntrance(fromX) {
-  gsap.from(fly, { x: fromX, y: 80, rotation: -14, duration: 1.8, ease: EASE_OUT, delay: 0.2 });
-  gsap.to(bob, { y: -10, rotation: 2.5, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2 });
-}
+/* Hero scroll, part 1: the hand swings forward and up; the plane rides in its fingers until the top of the swing. */
+const SWING = { lift: 0.09, turn: 14 }; // lift as a share of the viewport height, turn in degrees
+const RELEASE = 0.35; // share of the hero's scroll where the plane leaves the hand
 
 /* Handwriting: reveal each line left to right. */
 const hidden = "inset(0 100% 0 0)";
@@ -62,14 +60,19 @@ function noteWriteOnce() {
 function desktop() {
   method.classList.add("is-scene");
   panorama.removeAttribute("tabindex"); // not a scroll box while the scene drives it
-  if (hasPlane) layer.classList.add("is-fixed");
 
   /* ---------- 01 → 02: one plane layer crosses both sections ---------- */
   const vw = () => innerWidth;
   const vh = () => innerHeight;
+  // Where the plane sits in the hand at scroll 0, in page coordinates. An empty twin of the layer keeps that
+  // CSS position (the real layer turns position: fixed), so resizes re-measure correctly.
+  const home = document.createElement("span");
+  home.className = "plane-layer plane-layer--home";
+  home.setAttribute("aria-hidden", "true");
+  if (hasPlane) hero.append(home);
   const start = () => {
-    const r = h1.getBoundingClientRect();
-    return { x: Math.min(r.right + 24, vw() - layer.offsetWidth - 32), y: r.top + scrollY - 40 };
+    home.style.height = layer.offsetHeight + "px";
+    return { x: home.offsetLeft, y: home.offsetTop };
   };
   const sheetBox = () => {
     // Where the sheet sits on screen while section 02 is pinned (its top at the viewport top).
@@ -78,9 +81,10 @@ function desktop() {
     return { x: s.left, y: s.top - n.top, w: s.width, h: s.height };
   };
 
+  const stopIdle = startIdlePlanes(3);
   if (hasPlane) {
+    layer.classList.add("is-fixed");
     gsap.set(layer, { x: start().x, y: start().y, transformPerspective: 1200 });
-    planeEntrance(-start().x - layer.offsetWidth - 40);
   }
 
   let undoNote;
@@ -96,20 +100,36 @@ function desktop() {
     gsap.set(picks, { opacity: 0, y: 12 });
 
     const heroUnits = () => hero.offsetHeight / vh();
+    const s0 = start;
     const tl = gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: { start: 0, end: () => notePin.end, scrub: 0.6, invalidateOnRefresh: true },
     });
-    tl.fromTo(layer, { x: () => start().x, y: () => start().y, rotation: 0 }, { x: () => vw() * 0.66, y: () => vh() * 0.62, rotation: 16, duration: heroUnits(), ease: "sine.in" }, 0)
-      // drift down and rotate inside 02
+    const up = heroUnits() * RELEASE; // scroll (in viewport heights) spent on the swing
+    // 1. Swing: the layer is fixed, so it follows the page up by the scrolled distance plus the hand's lift.
+    if (hasHand) tl.to(hand, { y: () => -vh() * SWING.lift, rotation: SWING.turn, duration: up }, 0);
+    tl.fromTo(
+      layer,
+      { x: () => s0().x, y: () => s0().y, rotation: -6, scale: 1 },
+      {
+        x: () => s0().x + (hasHand ? hand.offsetHeight * Math.sin((SWING.turn * Math.PI) / 180) : vw() * 0.04),
+        y: () => s0().y - up * vh() - vh() * SWING.lift,
+        rotation: -14,
+        duration: up,
+      },
+      0,
+    )
+      // 2. Release: the plane leaves the hand and flies at the camera, growing as it comes.
+      .to(layer, { x: () => vw() / 2 - layer.offsetWidth / 2, y: () => vh() * 0.32, rotation: 6, scale: 2.6, duration: heroUnits() - up + 0.45, ease: "power1.in" })
+      // 3. It settles onto the note's spot in the pinned 02 …
       .to(layer, {
         x: () => sheetBox().x + sheetBox().w / 2 - layer.offsetWidth / 2,
         y: () => sheetBox().y + sheetBox().h / 2 - layer.offsetHeight / 2,
-        rotation: -4,
-        duration: 0.75,
+        rotation: -2,
+        duration: 0.35,
         ease: "sine.inOut",
       })
-      // scale up and flip into the note sheet
+      // … and flips over, handing off to the note sheet.
       .to(layer, { scale: () => (sheetBox().w / layer.offsetWidth) * 0.9, rotationY: 90, duration: 0.2, ease: "power1.in" })
       .set(layer, { autoAlpha: 0 })
       .to(sheet, { rotationY: 0, opacity: 1, duration: 0.15, ease: "power1.out" })
@@ -194,6 +214,8 @@ function desktop() {
 
   return () => {
     undoNote();
+    stopIdle();
+    home.remove();
     method.classList.remove("is-scene");
     layer.classList.remove("is-fixed");
     panorama.setAttribute("tabindex", "0");
@@ -202,16 +224,20 @@ function desktop() {
 }
 
 function mobile() {
-  /* ---------- 01: plane enters from the left, then flies off down-right as the hero leaves ---------- */
-  if (hasPlane) planeEntrance(-innerWidth);
-  if (hasPlane) gsap.to(layer, {
-    x: () => innerWidth * 0.4,
-    y: () => innerHeight * 0.5,
-    rotation: 18,
-    autoAlpha: 0,
-    ease: "none",
-    scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.4 },
-  });
+  /* ---------- 01: idle planes (max 2); the hand swings, lets go, and the plane flies at the camera as the hero leaves ---------- */
+  const stopIdle = startIdlePlanes(2);
+  if (hasPlane) {
+    // The layer stays inside the hero here (no pinning on phones), so page scroll already carries it.
+    const throwTl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.4 },
+    });
+    if (hasHand) throwTl.to(hand, { y: () => -innerHeight * SWING.lift, rotation: SWING.turn, duration: RELEASE }, 0);
+    throwTl
+      .fromTo(layer, { x: 0, y: 0, rotation: -6 }, { x: () => (hasHand ? hand.offsetHeight * 0.24 : 16), y: () => -innerHeight * SWING.lift, rotation: -14, duration: RELEASE }, 0)
+      .to(layer, { x: () => innerWidth / 2 - layer.offsetLeft - layer.offsetWidth / 2, y: () => -innerHeight * 0.25, scale: 2.4, rotation: 6, duration: 1 - RELEASE, ease: "power1.in" })
+      .to(layer, { autoAlpha: 0, duration: 0.2 }, 1 - 0.2);
+  }
 
   /* ---------- 02: not pinned. With the plane art: the plane unfolds into the note; without: the note just writes itself ---------- */
   let undoNote;
@@ -259,6 +285,7 @@ function mobile() {
   return () => {
     plane?.remove();
     undoNote();
+    stopIdle();
   };
 }
 

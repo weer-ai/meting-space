@@ -20,6 +20,36 @@
       832
     ]
   },
+  "hero-hand-left": {
+    "file": "hero-hand-left.png",
+    "width": 1200,
+    "height": 1600,
+    "desc": "The reader's left hand and forearm, holding the yellow plane; transparent. Size is a guess until delivered"
+  },
+  "plane-small-1": {
+    "file": "plane-small-1.png",
+    "width": 600,
+    "height": 450,
+    "desc": "Small white paper plane for the hero idle loop, nose to the right; transparent. Size is a guess until delivered"
+  },
+  "plane-small-2": {
+    "file": "plane-small-2.png",
+    "width": 600,
+    "height": 450,
+    "desc": "Small white paper plane for the hero idle loop, nose to the right; transparent. Size is a guess until delivered"
+  },
+  "plane-small-3": {
+    "file": "plane-small-3.png",
+    "width": 600,
+    "height": 450,
+    "desc": "Small white paper plane for the hero idle loop, nose to the right; transparent. Size is a guess until delivered"
+  },
+  "plane-small-4": {
+    "file": "plane-small-4.png",
+    "width": 600,
+    "height": 450,
+    "desc": "Small white paper plane for the hero idle loop, nose to the right; transparent. Size is a guess until delivered"
+  },
   "paper-plane-yellow": {
     "file": "paper-plane-yellow.png",
     "width": 1600,

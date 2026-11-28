@@ -60,7 +60,9 @@ function renderIllo(attrs, illos) {
   if (!item) return `<!-- TODO(ting): unknown illustration "${name}" -->`;
   const cls = attrs.class || "";
   const eager = Boolean(attrs.eager);
-  const one = (n, c) => (hasArt(illos[n]) ? image(n, illos[n], c, eager, attrs.sizes) : placeholder(n, illos[n], c));
+  // "optional": layers that must not show a placeholder render nothing until their art exists.
+  const one = (n, c) =>
+    hasArt(illos[n]) ? image(n, illos[n], c, eager, attrs.sizes) : attrs.optional ? "" : placeholder(n, illos[n], c);
 
   if (!attrs.mobile) return one(name, cls);
 
@@ -126,7 +128,12 @@ function sitePlugin() {
         });
 
         // Layers that only make sense once their art exists (data-needs="name") stay hidden until then.
-        html = html.replace(/data-needs="([\w-]+)"/g, (m, n) => (illos[n] && hasArt(illos[n]) ? m : `${m} hidden`));
+        // data-needs="a b": every listed file must exist; data-needs-any="a b": at least one.
+        html = html.replace(/data-needs(-any)?="([\w\s-]+)"/g, (m, any, list) => {
+          const names = list.trim().split(/\s+/);
+          const ok = (n) => illos[n] && hasArt(illos[n]);
+          return (any ? names.some(ok) : names.every(ok)) ? m : `${m} hidden`;
+        });
 
         // Hero preload, only once the real art exists; one per breakpoint so each device fetches one image.
         const hero = illos["hero-paper-planes"];

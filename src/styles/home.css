@@ -155,42 +155,102 @@
   color: var(--paper);
 }
 
-/* The reader's yellow plane. Static spot beside the headline; JS takes over when motion is allowed. */
+/* Hero layers that wait for their art (BUILD-BRIEF 9 / round 3). Each is [hidden] until its file exists. */
+.hero {
+  --hand-w: clamp(150px, 19vw, 300px);
+  --hand-left: clamp(8px, 7vw, 120px);
+  --plane-w: clamp(110px, 11vw, 190px);
+}
+
+.hero-idle {
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* behind the copy and its shade */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-idle__src {
+  display: none; /* templates; hero-idle.js clones them */
+}
+
+.hero-idle__plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(40px, 4.5vw, 72px);
+  will-change: transform, opacity;
+}
+
+.hero-idle__plane img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-idle__plane.is-left img {
+  transform: scaleX(-1); /* art faces right; planes on the left side fly up-left */
+}
+
+.hero-hand {
+  position: absolute;
+  bottom: 0;
+  left: var(--hand-left);
+  z-index: 3;
+  width: var(--hand-w);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.hero-hand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The yellow plane starts in the hand (static spot for reduced motion; JS takes over otherwise). */
 .plane-layer {
   position: absolute;
-  top: 18%;
-  left: 70%;
-  z-index: 3;
-  width: clamp(120px, 15vw, 240px);
+  bottom: calc(var(--hand-w) * 1.12);
+  left: calc(var(--hand-left) + var(--hand-w) * 0.3);
+  z-index: 4;
+  width: var(--plane-w);
   pointer-events: none;
+}
+
+.plane-layer--home {
+  visibility: hidden; /* twin that keeps the start position for scenes.js */
+}
+
+.plane-layer img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .plane-layer.is-fixed {
   position: fixed;
   top: 0;
+  bottom: auto;
   left: 0;
   z-index: 40;
 }
 
-.plane-layer__fly,
-.plane-layer__bob {
-  will-change: transform;
-}
-
-.plane-layer .illo-ph {
-  padding: var(--s-2);
-}
-
-.plane-layer .illo-ph__desc {
-  display: none;
-}
-
 @media (max-width: 767px) {
-  .plane-layer {
-    top: 92px;
-    left: auto;
-    right: var(--gutter);
-    width: 104px;
+  .hero {
+    --hand-w: 116px;
+    --hand-left: 4px;
+    --plane-w: 84px;
+  }
+
+  .hero-idle__plane {
+    width: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-idle {
+    display: none;
   }
 }
 

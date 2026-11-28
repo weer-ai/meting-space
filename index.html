@@ -35,13 +35,20 @@
             <a class="link-arrow hero__see" href="#note">See how <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <!-- The reader's yellow plane: one layer that crosses 01 → 02. Hidden until paper-plane-yellow.png exists (BUILD-BRIEF 9.1). -->
+        <!-- Idle loop: small planes thrown from the lower half (src/js/hero-idle.js). Nothing renders until a plane-small file exists. -->
+        <div class="hero-idle" aria-hidden="true" data-idle data-needs-any="plane-small-1 plane-small-2 plane-small-3 plane-small-4">
+          <illo name="plane-small-1" class="hero-idle__src" optional></illo>
+          <illo name="plane-small-2" class="hero-idle__src" optional></illo>
+          <illo name="plane-small-3" class="hero-idle__src" optional></illo>
+          <illo name="plane-small-4" class="hero-idle__src" optional></illo>
+        </div>
+        <!-- The reader's hand: swings up with scroll and lets the yellow plane go. Hidden until hero-hand-left.png exists. -->
+        <div class="hero-hand" aria-hidden="true" data-needs="hero-hand-left">
+          <illo name="hero-hand-left" class="hero-hand__img" optional></illo>
+        </div>
+        <!-- The reader's yellow plane: one layer that crosses 01 → 02. Hidden until paper-plane-yellow.png exists. -->
         <div class="plane-layer" aria-hidden="true" data-needs="paper-plane-yellow">
-          <div class="plane-layer__fly">
-            <div class="plane-layer__bob">
-              <illo name="paper-plane-yellow" class="plane-layer__img"></illo>
-            </div>
-          </div>
+          <illo name="paper-plane-yellow" class="plane-layer__img" optional></illo>
         </div>
       </section>
 
