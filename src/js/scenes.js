@@ -41,8 +41,25 @@ function planeEntrance(fromX) {
 const hidden = "inset(0 100% 0 0)";
 const shown = "inset(0 0% 0 0)";
 
+/* 02 without the plane art (and on mobile): no pinning. The note and the buttons are simply there;
+   the two handwritten lines write themselves once when the sheet comes into view, then stay fully shown. */
+function noteWriteOnce() {
+  gsap.set(hands, { clipPath: hidden });
+  const done = () => gsap.set(hands, { clearProps: "clipPath" }); // nothing can leave a line half-written
+  const tl = gsap.timeline({ paused: true, onComplete: done });
+  tl.to(hands[0], { clipPath: shown, duration: 0.7, ease: "none" }).to(hands[1], { clipPath: shown, duration: 0.9, ease: "none" });
+  const st = ScrollTrigger.create({ trigger: sheet, start: "top 80%", once: true, onEnter: () => tl.play() });
+  const onFocus = () => tl.progress(1);
+  note.addEventListener("focusin", onFocus);
+  return () => {
+    st.kill();
+    tl.kill();
+    done();
+    note.removeEventListener("focusin", onFocus);
+  };
+}
+
 function desktop() {
-  note.classList.add("is-scene");
   method.classList.add("is-scene");
   panorama.removeAttribute("tabindex"); // not a scroll box while the scene drives it
   if (hasPlane) layer.classList.add("is-fixed");
@@ -66,25 +83,24 @@ function desktop() {
     planeEntrance(-start().x - layer.offsetWidth - 40);
   }
 
-  const notePin = ScrollTrigger.create({ trigger: note, pin: true, start: "top top", end: "+=150%" });
+  let undoNote;
+  if (!hasPlane) {
+    // No plane art yet: no pinned scroll space at all, the note sits in the page like any section.
+    undoNote = noteWriteOnce();
+  } else {
+    note.classList.add("is-scene");
+    const notePin = ScrollTrigger.create({ trigger: note, pin: true, start: "top top", end: "+=150%" });
 
-  gsap.set(sheet, { rotationY: -90, opacity: 0, transformPerspective: 1600 });
-  gsap.set(hands, { clipPath: hidden });
-  gsap.set(picks, { opacity: 0, y: 12 });
+    gsap.set(sheet, { rotationY: -90, opacity: 0, transformPerspective: 1600 });
+    gsap.set(hands, { clipPath: hidden });
+    gsap.set(picks, { opacity: 0, y: 12 });
 
-  const heroUnits = () => hero.offsetHeight / vh();
-  const tl = gsap.timeline({
-    defaults: { ease: "none" },
-    scrollTrigger: {
-      start: 0,
-      end: () => notePin.end,
-      scrub: 0.6,
-      invalidateOnRefresh: true,
-    },
-  });
-  const t1 = heroUnits();
-  if (hasPlane) {
-    tl.fromTo(layer, { x: () => start().x, y: () => start().y, rotation: 0 }, { x: () => vw() * 0.66, y: () => vh() * 0.62, rotation: 16, duration: t1, ease: "sine.in" }, 0)
+    const heroUnits = () => hero.offsetHeight / vh();
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: { start: 0, end: () => notePin.end, scrub: 0.6, invalidateOnRefresh: true },
+    });
+    tl.fromTo(layer, { x: () => start().x, y: () => start().y, rotation: 0 }, { x: () => vw() * 0.66, y: () => vh() * 0.62, rotation: 16, duration: heroUnits(), ease: "sine.in" }, 0)
       // drift down and rotate inside 02
       .to(layer, {
         x: () => sheetBox().x + sheetBox().w / 2 - layer.offsetWidth / 2,
@@ -95,21 +111,24 @@ function desktop() {
       })
       // scale up and flip into the note sheet
       .to(layer, { scale: () => (sheetBox().w / layer.offsetWidth) * 0.9, rotationY: 90, duration: 0.2, ease: "power1.in" })
-      .set(layer, { autoAlpha: 0 });
-  } else {
-    // Without the plane, the scroll through the hero is idle; the sheet flips in once 02 is pinned.
-    tl.to({}, { duration: t1 + 0.6 });
-  }
-  tl.to(sheet, { rotationY: 0, opacity: 1, duration: 0.15, ease: "power1.out" })
-    .to(hands[0], { clipPath: shown, duration: 0.17 })
-    .to(hands[1], { clipPath: shown, duration: 0.18 })
-    .to(picks, { opacity: 1, y: 0, duration: 0.15, stagger: 0.02 });
+      .set(layer, { autoAlpha: 0 })
+      .to(sheet, { rotationY: 0, opacity: 1, duration: 0.15, ease: "power1.out" })
+      .to(hands[0], { clipPath: shown, duration: 0.17 })
+      .to(hands[1], { clipPath: shown, duration: 0.18 })
+      .to(picks, { opacity: 1, y: 0, duration: 0.15, stagger: 0.02 })
+      // Hold: the last part of the pin shows the finished note, so both lines are complete before 02 moves on.
+      .to({}, { duration: 0.35 });
 
-  // Keyboard users who tab into the note before it is written jump to the finished state.
-  const onFocus = () => {
-    if (tl.scrollTrigger.progress < 0.999) window.scrollTo({ top: notePin.end + 1, behavior: "instant" });
-  };
-  note.addEventListener("focusin", onFocus);
+    // Keyboard users who tab into the note before it is written jump to the finished state.
+    const onFocus = () => {
+      if (tl.scrollTrigger.progress < 0.999) window.scrollTo({ top: notePin.end + 1, behavior: "instant" });
+    };
+    note.addEventListener("focusin", onFocus);
+    undoNote = () => {
+      note.classList.remove("is-scene");
+      note.removeEventListener("focusin", onFocus);
+    };
+  }
 
   /* ---------- 05: note → blueprint → panorama pan → take-off ---------- */
   const panDist = () => Math.max(0, track.offsetWidth - stage.offsetWidth);
@@ -174,11 +193,10 @@ function desktop() {
   stage.addEventListener("focusin", onPinFocus);
 
   return () => {
-    note.classList.remove("is-scene");
+    undoNote();
     method.classList.remove("is-scene");
     layer.classList.remove("is-fixed");
     panorama.setAttribute("tabindex", "0");
-    note.removeEventListener("focusin", onFocus);
     stage.removeEventListener("focusin", onPinFocus);
   };
 }
@@ -195,30 +213,34 @@ function mobile() {
     scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.4 },
   });
 
-  /* ---------- 02: same sequence, not pinned, plays once in view ---------- */
-  const plane = hasPlane ? $(".plane-layer__img").cloneNode(true) : document.createElement("span");
-  plane.classList.add("note__plane");
-  if (hasPlane) sheet.append(plane);
-
-  gsap.set(sheet, { perspective: 1200 });
-  gsap.set($$(".note__sheet-art, .note__lines", sheet), { rotationY: -90, opacity: 0 });
-  gsap.set(hands, { clipPath: hidden });
-  gsap.set(picks, { opacity: 0, y: 12 });
-  gsap.set(plane, { x: "-30%", y: "-60%", rotation: 22, autoAlpha: 1 });
-
-  const tl = gsap.timeline({ paused: true });
-  if (hasPlane) {
+  /* ---------- 02: not pinned. With the plane art: the plane unfolds into the note; without: the note just writes itself ---------- */
+  let undoNote;
+  let plane = null;
+  if (!hasPlane) {
+    undoNote = noteWriteOnce();
+  } else {
+    plane = $(".plane-layer__img").cloneNode(true);
+    plane.classList.add("note__plane");
+    sheet.append(plane);
+    const faces = $$(".note__sheet-art, .note__lines", sheet);
+    gsap.set(sheet, { perspective: 1200 });
+    gsap.set(faces, { rotationY: -90, opacity: 0 });
+    gsap.set(hands, { clipPath: hidden });
+    gsap.set(picks, { opacity: 0, y: 12 });
+    gsap.set(plane, { x: "-30%", y: "-60%", rotation: 22, autoAlpha: 1 });
+    const tl = gsap.timeline({ paused: true, onComplete: () => gsap.set(hands, { clearProps: "clipPath" }) });
     tl.to(plane, { x: "0%", y: "0%", rotation: -4, duration: 1.1, ease: "sine.inOut" })
       .to(plane, { scale: 2.2, rotationY: 90, duration: 0.35, ease: "power1.in" })
-      .set(plane, { autoAlpha: 0 });
+      .set(plane, { autoAlpha: 0 })
+      .to(faces, { rotationY: 0, opacity: 1, duration: 0.35, ease: "power1.out" })
+      .to(hands[0], { clipPath: shown, duration: 0.7, ease: "none" })
+      .to(hands[1], { clipPath: shown, duration: 0.8, ease: "none" })
+      .to(picks, { opacity: 1, y: 0, duration: 0.3, stagger: 0.08 });
+    ScrollTrigger.create({ trigger: sheet, start: "top 70%", once: true, onEnter: () => tl.play() });
+    const onFocus = () => tl.progress(1);
+    note.addEventListener("focusin", onFocus);
+    undoNote = () => note.removeEventListener("focusin", onFocus);
   }
-  tl.to($$(".note__sheet-art, .note__lines", sheet), { rotationY: 0, opacity: 1, duration: 0.35, ease: "power1.out" })
-    .to(hands[0], { clipPath: shown, duration: 0.7, ease: "none" })
-    .to(hands[1], { clipPath: shown, duration: 0.8, ease: "none" })
-    .to(picks, { opacity: 1, y: 0, duration: 0.3, stagger: 0.08 });
-  ScrollTrigger.create({ trigger: sheet, start: "top 70%", once: true, onEnter: () => tl.play() });
-  const onFocus = () => tl.progress(1);
-  note.addEventListener("focusin", onFocus);
 
   /* ---------- 05: take-off plays once when the section ends ---------- */
   gsap.set(takeoffLine, { opacity: 0, y: 16 });
@@ -235,8 +257,8 @@ function mobile() {
   ScrollTrigger.create({ trigger: ".takeoff", start: "top 75%", once: true, onEnter: () => take.play() });
 
   return () => {
-    plane.remove();
-    note.removeEventListener("focusin", onFocus);
+    plane?.remove();
+    undoNote();
   };
 }
 
