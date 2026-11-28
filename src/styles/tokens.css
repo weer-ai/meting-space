@@ -9,6 +9,7 @@
   --sky: #bfe0f4;
   --blueprint: #2640be;
   --butter: #f5c94e;
+  --butter-ink: #a87b0e; /* the wordmark "/" on light backgrounds: 3.8:1 on paper, 3.5:1 on mist */
   --butter-tint: #fbe8b0; /* light butter for card fills; ink 14.6:1, ink-soft 6.8:1 */
   --mint: #d8f0dd; /* receipts ENGINEER cards (BUILD-BRIEF 9.2) */
   --sky-deep: #a3d0ec; /* one step deeper than sky; ink-soft 5.2:1 */

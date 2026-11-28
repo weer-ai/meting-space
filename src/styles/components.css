@@ -14,7 +14,7 @@
 }
 
 .wordmark__slash {
-  color: var(--butter);
+  color: var(--butter-ink);
   padding-inline: 0.04em;
 }
 
@@ -95,6 +95,11 @@
   border-color: transparent;
 }
 
+/* On the hero painting the slash keeps the bright butter yellow. */
+.page-home .nav:not(.is-solid) .wordmark__slash {
+  color: var(--butter);
+}
+
 .page-home .nav:not(.is-solid) .nav__cta {
   background: var(--paper);
   color: var(--ink);
@@ -141,6 +146,10 @@
     color: var(--ink) !important;
     background: var(--paper) !important;
     border-color: var(--line) !important;
+  }
+
+  .page-home .nav.is-open .wordmark__slash {
+    color: var(--butter-ink);
   }
 }
 
