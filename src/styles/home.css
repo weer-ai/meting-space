@@ -95,12 +95,12 @@
 @media (max-width: 767px) {
   /* The copy fills most of a phone screen, so the shade reaches higher and wider to cover the eyebrow. */
   .hero__copy::before {
-    inset: -30% -24% -26%;
+    inset: -34% -24% -34%;
     background: radial-gradient(
       closest-side,
-      rgb(30 14 44 / 0.68) 0%,
-      rgb(30 14 44 / 0.62) 56%,
-      rgb(30 14 44 / 0.34) 80%,
+      rgb(30 14 44 / 0.72) 0%,
+      rgb(30 14 44 / 0.68) 58%,
+      rgb(30 14 44 / 0.42) 82%,
       rgb(30 14 44 / 0) 100%
     );
   }
@@ -108,6 +108,27 @@
 
 .hero__copy .display-xl {
   max-width: 11em;
+}
+
+/* Phones: smaller, narrower body copy so the first screen still shows the hands and the city below it. */
+@media (max-width: 767px) {
+  .hero {
+    padding-top: 104px;
+  }
+
+  .hero__copy {
+    gap: var(--s-4);
+  }
+
+  .hero__body {
+    max-width: 34ch;
+    font-size: 0.9375rem; /* 15px */
+    line-height: 1.5;
+  }
+
+  .hero__actions {
+    margin-top: 0;
+  }
 }
 
 .hero__body {
