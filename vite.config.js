@@ -43,9 +43,9 @@ function placeholder(name, item, cls) {
   );
 }
 
-function image(name, item, cls, eager) {
+function image(name, item, cls, eager, sizesAttr) {
   const set = srcset(item);
-  const sizes = variants(item) ? ` sizes="${item.sizes || "100vw"}"` : "";
+  const sizes = variants(item) ? ` sizes="${sizesAttr || item.sizes || "100vw"}"` : "";
   return (
     `<img class="illo ${cls}" src="/illustrations/${mainFile(item)}"${set ? ` srcset="${set}"${sizes}` : ""}` +
     ` width="${item.width}" height="${item.height}" alt="" decoding="async"` +
@@ -60,7 +60,7 @@ function renderIllo(attrs, illos) {
   if (!item) return `<!-- TODO(ting): unknown illustration "${name}" -->`;
   const cls = attrs.class || "";
   const eager = Boolean(attrs.eager);
-  const one = (n, c) => (hasArt(illos[n]) ? image(n, illos[n], c, eager) : placeholder(n, illos[n], c));
+  const one = (n, c) => (hasArt(illos[n]) ? image(n, illos[n], c, eager, attrs.sizes) : placeholder(n, illos[n], c));
 
   if (!attrs.mobile) return one(name, cls);
 

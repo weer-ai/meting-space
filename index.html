@@ -288,60 +288,199 @@
         </div>
       </section>
 
-      <!-- (07) THE RECEIPTS -->
-      <section class="section section--mist receipts" id="receipts" aria-labelledby="receipts-title">
+      <!-- (07) THE RECEIPTS · auto-advancing flip-card carousel (BUILD-BRIEF 9.2) -->
+      <section class="section receipts" id="receipts" aria-labelledby="receipts-title">
         <div class="wrap">
-          <h2 class="display-l" id="receipts-title">Fifteen years of test flights.</h2>
+          <h2 class="display-l" id="receipts-title">Fifteen years of <em>test flights.</em></h2>
           <p class="body-l receipts__lead">Everything I teach, I tried on myself first. Here's some of the record.</p>
         </div>
-        <div class="wrap row-wrap">
-          <ul class="row receipts__grid" role="list">
-            <li class="card receipt receipt--video">
-              <div class="receipt__video">
-                <!-- TODO(ting): intro video, about 60 seconds -->
-                <span class="tbd">[TBD intro video, about 60 seconds]</span>
-              </div>
-              <p class="display-m receipt__text">Hi, I'm Ting. Here's why I'm doing this.</p>
-            </li>
-            <li class="card receipt receipt--number">
-              <p class="receipt__big">7 US patents</p>
-              <p>Boeing 777X cabin, as a product design engineer at B/E Aerospace.</p>
-            </li>
-            <li class="card receipt receipt--number">
-              <p class="receipt__big">+12% new bookings · +18% task completion</p>
-              <p>Lufthansa Group app, across five airlines, with AI-enabled and offline-first tools.</p>
-            </li>
-            <li class="card receipt receipt--number">
-              <p class="receipt__big">+19% in-store sales · +14% membership sign-ups</p>
-              <p>Rituals Cosmetics, through a store-experience redesign.</p>
-            </li>
-            <li class="card receipt receipt--number">
-              <p class="receipt__big">$150M in potential revenue</p>
-              <p>A new digital business product for gategroup, built during COVID-19.</p>
-            </li>
-            <li class="card receipt receipt--awards">
-              <p>
-                Red Dot Design Concept · Webby Winner and People's Voice · GSMA GLOMO · Crystal Cabin Award
-                <span class="tbd">[TBD: confirm wording, "Finalist" or "University 1st Prize"]</span>
-              </p>
-            </li>
-            <li class="card receipt receipt--countries">
-              <p>Taiwan, Germany, the Netherlands, the US, Singapore. Full-time, freelance and startups.</p>
-            </li>
-            <li class="card receipt receipt--quote">
-              <!-- TODO(ting): testimonials -->
-              <p class="receipt__quote"><span class="tbd">"[TBD quote]"</span></p>
-              <p class="small"><span class="tbd">[TBD name, role]</span></p>
-            </li>
-            <li class="card receipt receipt--quote">
-              <p class="receipt__quote"><span class="tbd">"[TBD quote]"</span></p>
-              <p class="small"><span class="tbd">[TBD name, role]</span></p>
-            </li>
-            <li class="card receipt receipt--quote">
-              <p class="receipt__quote"><span class="tbd">"[TBD quote]"</span></p>
-              <p class="small"><span class="tbd">[TBD name, role]</span></p>
-            </li>
-          </ul>
+        <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-labelledby="receipts-title">
+          <div class="carousel__viewport">
+            <div class="carousel__track" aria-live="off">
+            <div class="receipt receipt--video" role="group" aria-roledescription="slide" aria-label="1 of 12">
+              <!-- TODO(ting): intro video, about 60 seconds. Put its URL in data-video (and a cover in illustrations.json); until then the hero art stands in as the cover. -->
+              <button class="receipt__card" type="button" data-video="" aria-haspopup="dialog" aria-controls="video-dialog">
+                <span class="receipt__cover"><illo name="hero-paper-planes-mobile" class="receipt__cover-img" sizes="380px"></illo></span>
+                <span class="receipt__tag">HELLO</span>
+                <span class="receipt__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
+                <span class="receipt__video-text">
+                  <span class="receipt__big">Hi, I'm Ting.</span>
+                  <span class="receipt__small">Here's why I'm doing this.</span>
+                  <span class="tbd">[TBD intro video, about 60 seconds]</span>
+                </span>
+              </button>
+            </div>
+            <div class="receipt" data-tone="sky" role="group" aria-roledescription="slide" aria-label="2 of 12">
+              <button class="receipt__card" type="button" aria-pressed="false">
+                <span class="receipt__face receipt__face--front">
+                  <span class="receipt__flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg></span>
+                  <span class="receipt__tag">PRODUCT LEAD</span>
+                  <span class="receipt__big">+12% new bookings</span>
+                  <span class="receipt__small">Lufthansa Group</span>
+                </span>
+                <span class="receipt__face receipt__face--back">
+                  <span class="receipt__tag" aria-hidden="true">PRODUCT LEAD</span>
+                  <span class="receipt__back">+12% new bookings and +18% task completion on the Lufthansa Group app, across Lufthansa, SWISS, Austrian Airlines, Brussels Airlines and ITA Airways, with AI-enabled and offline-first tools.</span>
+                </span>
+              </button>
+            </div>
+            <div class="receipt" data-tone="mint" role="group" aria-roledescription="slide" aria-label="3 of 12">
+              <button class="receipt__card" type="button" aria-pressed="false">
+                <span class="receipt__face receipt__face--front">
+                  <span class="receipt__flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg></span>
+                  <span class="receipt__tag">ENGINEER</span>
+                  <span class="receipt__big">7 US patents</span>
+                  <span class="receipt__small">Boeing 777X cabin</span>
+                </span>
+                <span class="receipt__face receipt__face--back">
+                  <span class="receipt__tag" aria-hidden="true">ENGINEER</span>
+                  <span class="receipt__back">As a product design engineer at B/E Aerospace: 60% more galley workspace and 6 cm more toilet legroom. I presented to Boeing's director and secured the MVP budget.</span>
+                </span>
+              </button>
+            </div>
+            <div class="receipt" data-tone="butter" role="group" aria-roledescription="slide" aria-label="4 of 12">
+              <button class="receipt__card" type="button" aria-pressed="false">
+                <span class="receipt__face receipt__face--front">
+                  <span class="receipt__flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg></span>
+                  <span class="receipt__tag">DESIGNER</span>
+                  <span class="receipt__big">+19% in-store sales</span>
+                  <span class="receipt__small">Rituals Cosmetics</span>
+                </span>
+                <span class="receipt__face receipt__face--back">
+                  <span class="receipt__tag" aria-hidden="true">DESIGNER</span>
+                  <span class="receipt__back">A store-experience redesign that also lifted membership sign-ups by 14%, plus omni-channel design that contributed to 22% eCommerce growth (€56.67M).</span>
+                </span>
+              </button>
+            </div>
+            <div class="receipt" data-tone="sky" role="group" aria-roledescription="slide" aria-label="5 of 12">
+              <button class="receipt__card" type="button" aria-pressed="false">
+                <span class="receipt__face receipt__face--front">
+                  <span class="receipt__flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg></span>
+                  <span class="receipt__tag">PRODUCT LEAD</span>
+                  <span class="receipt__big">$150M potential revenue</span>
+                  <span class="receipt__small">gategroup</span>
+                </span>
+                <span class="receipt__face receipt__face--back">
+                  <span class="receipt__tag" aria-hidden="true">PRODUCT LEAD</span>
+                  <span class="receipt__back">A new digital business product, built during COVID-19, with a complete design system for iOS, Android and web. Launched in Zurich, London and Amsterdam two weeks ahead of schedule.</span>
+                </span>
+              </button>
+            </div>
+            <div class="receipt" data-tone="mist" role="group" aria-roledescription="slide" aria-label="6 of 12">
+              <button class="receipt__card" type="button" aria-pressed="false">
+                <span class="receipt__face receipt__face--front">
+                  <span class="receipt__flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg></span>
+                  <span class="receipt__tag">FOUNDER</span>
+                  <span class="receipt__big">Top 10 finalist</span>
+                  <span class="receipt__small">Startupbootcamp, sustainability cohort</span>
+                </span>
+                <span class="receipt__face receipt__face--back">
+                  <span class="receipt__tag" aria-hidden="true">FOUNDER</span>
+                  <span class="receipt__back">For Weer, a rental marketplace so travellers can pack less. Also an Erasmus Entrepreneurship fellow.</span>
+                </span>
+              </button>
+            </div>
+            <div class="receipt" data-tone="butter" role="group" aria-roledescription="slide" aria-label="7 of 12">
+              <button class="receipt__card" type="button" aria-pressed="false">
+                <span class="receipt__face receipt__face--front">
+                  <span class="receipt__flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg></span>
+                  <span class="receipt__tag">DESIGNER</span>
+                  <span class="receipt__big">Red Dot</span>
+                  <span class="receipt__small">Design Concept winner</span>
+                </span>
+                <span class="receipt__face receipt__face--back">
+                  <span class="receipt__tag" aria-hidden="true">DESIGNER</span>
+                  <span class="receipt__back"><span class="tbd">[TBD: which project, one line]</span></span>
+                </span>
+              </button>
+            </div>
+            <div class="receipt" data-tone="sky-deep" role="group" aria-roledescription="slide" aria-label="8 of 12">
+              <button class="receipt__card" type="button" aria-pressed="false">
+                <span class="receipt__face receipt__face--front">
+                  <span class="receipt__flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg></span>
+                  <span class="receipt__tag">PRODUCT TEAM</span>
+                  <span class="receipt__big">Webby Winner</span>
+                  <span class="receipt__small">and People's Voice</span>
+                </span>
+                <span class="receipt__face receipt__face--back">
+                  <span class="receipt__tag" aria-hidden="true">PRODUCT TEAM</span>
+                  <span class="receipt__back">With the Smartify product team, at Accenture.</span>
+                </span>
+              </button>
+            </div>
+            <div class="receipt" data-tone="sky-deep" role="group" aria-roledescription="slide" aria-label="9 of 12">
+              <button class="receipt__card" type="button" aria-pressed="false">
+                <span class="receipt__face receipt__face--front">
+                  <span class="receipt__flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg></span>
+                  <span class="receipt__tag">PRODUCT TEAM</span>
+                  <span class="receipt__big">GSMA GLOMO</span>
+                  <span class="receipt__small">Most Innovative Mobile App</span>
+                </span>
+                <span class="receipt__face receipt__face--back">
+                  <span class="receipt__tag" aria-hidden="true">PRODUCT TEAM</span>
+                  <span class="receipt__back">With the Smartify product team, at Accenture.</span>
+                </span>
+              </button>
+            </div>
+            <div class="receipt" data-tone="mint" role="group" aria-roledescription="slide" aria-label="10 of 12">
+              <button class="receipt__card" type="button" aria-pressed="false">
+                <span class="receipt__face receipt__face--front">
+                  <span class="receipt__flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg></span>
+                  <span class="receipt__tag">ENGINEER</span>
+                  <span class="receipt__big">Crystal Cabin Award</span>
+                  <span class="receipt__small"><span class="tbd">[TBD: &quot;Finalist&quot; or &quot;University 1st Prize&quot;]</span></span>
+                </span>
+                <span class="receipt__face receipt__face--back">
+                  <span class="receipt__tag" aria-hidden="true">ENGINEER</span>
+                  <span class="receipt__back"><span class="tbd">[TBD: one line on the project]</span></span>
+                </span>
+              </button>
+            </div>
+            <div class="receipt" data-tone="mist" role="group" aria-roledescription="slide" aria-label="11 of 12">
+              <button class="receipt__card" type="button" aria-pressed="false">
+                <span class="receipt__face receipt__face--front">
+                  <span class="receipt__flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg></span>
+                  <span class="receipt__tag">NOMAD</span>
+                  <span class="receipt__big">Five countries</span>
+                  <span class="receipt__small">Three ways of working</span>
+                </span>
+                <span class="receipt__face receipt__face--back">
+                  <span class="receipt__tag" aria-hidden="true">NOMAD</span>
+                  <span class="receipt__back">Taiwan, Germany, the Netherlands, the US and Singapore. Inside large companies, on my own, and in startups.</span>
+                </span>
+              </button>
+            </div>
+            <div class="receipt" data-tone="paper" role="group" aria-roledescription="slide" aria-label="12 of 12">
+              <button class="receipt__card" type="button" aria-pressed="false">
+                <span class="receipt__face receipt__face--front">
+                  <span class="receipt__flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg></span>
+                  <span class="receipt__tag"><span class="tbd">[TBD CLIENT or COLLEAGUE]</span></span>
+                  <span class="receipt__big"><span class="tbd">&quot;[TBD short quote, under 12 words]&quot;</span></span>
+                  <span class="receipt__small"><span class="tbd">[TBD name, role]</span></span>
+                </span>
+                <span class="receipt__face receipt__face--back">
+                  <span class="receipt__tag" aria-hidden="true"><span class="tbd">[TBD CLIENT or COLLEAGUE]</span></span>
+                  <span class="receipt__back"><span class="tbd">&quot;[TBD full quote]&quot;</span></span>
+                </span>
+              </button>
+            </div>
+            </div>
+          </div>
+          <div class="wrap carousel__controls">
+            <div class="carousel__dots" aria-hidden="true"></div>
+            <div class="carousel__buttons">
+              <button class="row-arrow carousel__toggle" type="button" data-carousel-toggle aria-label="Pause" aria-pressed="false">
+                <svg class="carousel__icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" /></svg>
+                <svg class="carousel__icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+              </button>
+              <button class="row-arrow" type="button" data-carousel-prev aria-label="Previous">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>
+              </button>
+              <button class="row-arrow" type="button" data-carousel-next aria-label="Next">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>
+              </button>
+            </div>
+          </div>
         </div>
         <div class="wrap receipts__after">
           <p class="small receipts__teams">
@@ -405,6 +544,16 @@
     </main>
 
     <!-- @include footer.html -->
+    <dialog class="dialog video-dialog" id="video-dialog" aria-label="Hi, I'm Ting.">
+      <form method="dialog" class="dialog__close-row">
+        <button class="dialog__close" type="submit" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" /></svg>
+        </button>
+      </form>
+      <div class="video-dialog__frame" data-video-frame>
+        <p class="video-dialog__tbd"><span class="tbd">[TBD intro video, about 60 seconds]</span></p>
+      </div>
+    </dialog>
     <!-- @include kit-dialog.html -->
 
     <script type="module" src="/src/js/home.js"></script>

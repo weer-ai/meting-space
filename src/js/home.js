@@ -4,9 +4,11 @@ import { initNote } from "./note.js";
 import { initRows, initPins } from "./rows.js";
 import { initScenes } from "./scenes.js";
 import { renderHomePosts } from "./posts.js";
+import { initCarousels } from "./carousel.js";
 
 renderHomePosts();
 initNote();
 initRows();
 initPins();
+initCarousels();
 initScenes();

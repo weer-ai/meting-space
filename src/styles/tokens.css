@@ -9,6 +9,9 @@
   --sky: #bfe0f4;
   --blueprint: #2640be;
   --butter: #f5c94e;
+  --butter-tint: #fbe8b0; /* light butter for card fills; ink 14.6:1, ink-soft 6.8:1 */
+  --mint: #d8f0dd; /* receipts ENGINEER cards (BUILD-BRIEF 9.2) */
+  --sky-deep: #a3d0ec; /* one step deeper than sky; ink-soft 5.2:1 */
   --line: #e5e5e5;
   --hero-sky: #2b2a6b; /* deep violet from the top of the hero painting; shows while the image loads */
   --tbd-ink: #c0341e; /* brief: #D93B23 (3.99:1); darkened to pass AA 4.9:1, Ting OK 2026-11-28 */
