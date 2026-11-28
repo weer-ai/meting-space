@@ -1,0 +1,50 @@
+<!-- Chinese waitlist form (CONTENT.md v4.3). Same field names and values as the English form so both lists merge; tagged lang=zh. -->
+<!-- TODO(ting): connect email tool (Buttondown, Kit or Tally). Until then the form validates and shows the success message but sends nothing. -->
+<form class="form" data-form="waitlist" data-tags="waitlist" novalidate>
+  <input type="hidden" name="note" value="none" />
+  <input type="hidden" name="utm_source" value="" />
+  <input type="hidden" name="lang" value="zh" />
+
+  <div class="field">
+    <label for="zwl-email">電子郵件</label>
+    <input id="zwl-email" name="email" type="email" autocomplete="email" required />
+  </div>
+  <div class="field">
+    <label for="zwl-name">怎麼稱呼你？</label>
+    <input id="zwl-name" name="first_name" type="text" autocomplete="given-name" required />
+  </div>
+
+  <fieldset class="field field--choices" data-who>
+    <legend>哪一個比較像你？</legend>
+    <label class="choice"><input type="radio" name="who" value="A" required /> <span>我有工作，但開始不安</span></label>
+    <label class="choice"><input type="radio" name="who" value="B" /> <span>我已經自己出來闖，或很想出發</span></label>
+    <label class="choice"><input type="radio" name="who" value="neither" /> <span>都不是，下面告訴我</span></label>
+  </fieldset>
+
+  <fieldset class="field field--choices">
+    <legend>你現在卡在哪裡？</legend>
+    <label class="choice"><input type="radio" name="stuck" value="career" required /> <span>職涯方向</span></label>
+    <label class="choice"><input type="radio" name="stuck" value="money" /> <span>錢和財務跑道</span></label>
+    <label class="choice"><input type="radio" name="stuck" value="starting" /> <span>想開始做點什麼</span></label>
+    <label class="choice"><input type="radio" name="stuck" value="moving" /> <span>想搬到別的國家</span></label>
+    <label class="choice"><input type="radio" name="stuck" value="other" /> <span>其他</span></label>
+  </fieldset>
+
+  <fieldset class="field field--choices">
+    <legend>如果第一期的費用是 <span class="tbd">[測試價格 TBD]</span>，你會考慮報名嗎？</legend>
+    <label class="choice"><input type="radio" name="price" value="yes" required /> <span>會</span></label>
+    <label class="choice"><input type="radio" name="price" value="maybe" /> <span>也許，看時間</span></label>
+    <label class="choice"><input type="radio" name="price" value="no" /> <span>這個價格不行</span></label>
+  </fieldset>
+
+  <div class="field">
+    <label for="zwl-else">還有什麼想跟我說的？</label>
+    <textarea id="zwl-else" name="anything_else" rows="3"></textarea>
+  </div>
+
+  <label class="choice choice--check"><input type="checkbox" name="field_notes" value="log" checked /> <span>也寄實驗日誌給我</span></label>
+
+  <button class="btn form__submit" type="submit">加入候補名單</button>
+  <p class="form__done" role="status" hidden>你已經在名單上了。每一則回覆我都會讀，開放報名前會先寫信給你。</p>
+</form>
+<p class="small form__note">加入完全免費，不是付款，也不是承諾。</p>

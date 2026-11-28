@@ -295,7 +295,13 @@
   max-width: 560px;
 }
 
+.subscribe__lead {
+  margin-top: var(--s-3);
+  color: var(--ink-soft);
+}
+
 .subscribe .form {
+  margin-top: var(--s-5);
   grid-template-columns: 1fr auto;
   align-items: end;
 }
